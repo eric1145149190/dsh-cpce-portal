@@ -1,0 +1,64 @@
+{
+  "title": "Suggested Solution",
+  "subtitle": "SEHS3315  Material Science of Electrical Engineering        Semester One 2025/26  (Late Assessment)",
+  "questions": [
+    {
+      "n": 1,
+      "blocks": [
+        [
+          "lbl",
+          "(a)  (i)    (3 marks)"
+        ],
+        [
+          "res",
+          "Mg : 1s^{2} 2s^{2} 2p^{6} 3s^{2}   (12 electrons ; 2 valence electrons)"
+        ],
+        [
+          "lbl",
+          "(a)  (ii)    (5 marks)"
+        ],
+        [
+          "s",
+          1,
+          "Identify the valences (charges) of the ions.",
+          null
+        ],
+        [
+          "b",
+          "Z_{1} = +1  (for Na^{+})",
+          "1 mark"
+        ],
+        [
+          "b",
+          "Z_{2} = -1  (for Cl^{-})",
+          "1 mark"
+        ],
+        [
+          "s",
+          2,
+          "Use the force between two charges (Coulomb's law).",
+          null
+        ],
+        [
+          "eq",
+          "F_{A} = |Z_{1}||Z_{2}|e^{2} / (4πε_{0}r^{2})"
+        ],
+        [
+          "s",
+          3,
+          "Calculation.",
+          null
+        ],
+        [
+          "eq",
+          "F_{A} = 2.56x10^{-38} / 8.848x10^{-30} = 2.89 x 10^{-9} N",
+          "2 marks"
+        ],
+        [
+          "res",
+          "The attraction is 2.89 x 10^{-9} N."
+        ]
+      ]
+    }
+  ]
+}

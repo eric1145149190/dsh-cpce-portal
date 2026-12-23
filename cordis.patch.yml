@@ -1,0 +1,7 @@
+# CPCE Portal bundle: Webmail, My.SPEED, Blackboard Learn, and the existing
+# library catalogue / exam-paper / article workflow.
+- insert:
+    - id: cpce-portal
+      name: '@local/cpce-portal'
+      config:
+        usernamePrefix: 'student\'

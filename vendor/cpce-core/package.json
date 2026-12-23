@@ -1,0 +1,16 @@
+{
+  "name": "@local/cpce-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared CPCE helpers for the local library and LMS plugins: SAML sign-in, forms, credentials, PDF text and workspace paths. Not a DSH plugin — the local plugins import it by relative path from 插件源碼/cpce-core.",
+  "exports": {
+    "./forms.js": "./forms.js",
+    "./pdf.js": "./pdf.js",
+    "./auth.js": "./auth.js",
+    "./credentials.js": "./credentials.js",
+    "./paths.js": "./paths.js",
+    "./cua.js": "./cua.js",
+    "./open.js": "./open.js"
+  }
+}

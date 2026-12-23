@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CPCE Portal">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF3ED"/>
+      <stop offset="1" stop-color="#F8DDE0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <path d="M32 10 7 21l25 11 25-11z" fill="#9D1A20"/>
+  <path d="M15 28v15c8 10 26 10 34 0V28L32 37z" fill="#C53A3F"/>
+  <path d="M53 24v18" stroke="#2B2F38" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="53" cy="45" r="4" fill="#2B2F38"/>
+  <rect x="22" y="38" width="20" height="4" rx="2" fill="#FFF3ED" opacity=".92"/>
+</svg>

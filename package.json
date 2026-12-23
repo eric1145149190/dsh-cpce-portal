@@ -1,0 +1,55 @@
+{
+  "name": "@local/cpce-portal",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CPCE Portal for The Hong Kong Polytechnic University: Webmail (Outlook REST), My.SPEED, Blackboard Learn (native lms_* and bb_* tools with auto-renewing CPCE sign-in), and the CPCE library tools in one bundle. Includes the former external blackboard-mcp bridge natively.",
+  "author": "eric1145149190",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eric1145149190/dsh-cpce-portal.git"
+  },
+  "homepage": "https://github.com/eric1145149190/dsh-cpce-portal#readme",
+  "bugs": {
+    "url": "https://github.com/eric1145149190/dsh-cpce-portal/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "cpce",
+    "blackboard",
+    "myspeed",
+    "webmail"
+  ],
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "lms",
+    "tools",
+    "workflows",
+    "docs",
+    "assets",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "screenshots.json",
+    "README.md",
+    "LICENSE",
+    "vendor"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node test/unit.mjs && node test/blackboard-bridge.mjs"
+  }
+}
