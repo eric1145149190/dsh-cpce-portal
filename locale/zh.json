@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "CPCE Portal",
-    "description": "把 CPCE 学生常用的入口装进一个插件：通过 Outlook 读发学生 Webmail，查 My.SPEED 课表、考试、修读科目、课程资料与成绩，使用 Blackboard Learn 课程、教材和成绩，并保留原有图书馆检索、试卷与论文工具。并内置原外部 blackboard-mcp 的 31 个原生 bb_* Blackboard 工具，共用 CPCE 自动登录。"
+    "description": "在 DeepSeek Harness 里，用一个 CPCE 学生账号查 Webmail、My.SPEED 课表/考试/科目/成绩、Blackboard Learn 课程资料与成绩，以及图书馆馆藏、历年试卷和论文。"
   }
 }

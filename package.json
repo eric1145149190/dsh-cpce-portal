@@ -3,7 +3,7 @@
   "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "CPCE Portal for The Hong Kong Polytechnic University: Webmail (Outlook REST), My.SPEED, Blackboard Learn (native lms_* and bb_* tools with auto-renewing CPCE sign-in), and the CPCE library tools in one bundle. Includes the former external blackboard-mcp bridge natively.",
+  "description": "Bring CPCE student life into DeepSeek Harness: read Webmail, check your My.SPEED timetable, exams and grades, browse Blackboard Learn course materials and grades, and search the CPCE library and past papers — with one CPCE student account.",
   "author": "eric1145149190",
   "repository": {
     "type": "git",

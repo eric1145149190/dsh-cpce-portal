@@ -1,18 +1,32 @@
 # CPCE Portal · CPCE 學生門戶插件
 
-一個 DeepSeek Harness bundle，把 CPCE（香港理工大學專業進修學院）學生每天要用的入口放進同一個插件：**Webmail、My.SPEED、Blackboard Learn Ultra**，並保留原本圖書館插件的館藏、試卷、論文和參考文獻工具。
+把 CPCE 的 Webmail、My.SPEED、Blackboard Learn 和圖書館，接進 DeepSeek Harness 的同一個對話。
 
-> **English overview:** CPCE Portal is a community DeepSeek Harness bundle for CPCE (PolyU) students. It exposes 66 tools across CPCE Webmail (Outlook REST), My.SPEED, Blackboard Learn Ultra (`lms_*` + native `bb_*`) and the CPCE library. It is not affiliated with, endorsed by, or an official product of CPCE or PolyU.
+> **English overview:** Give CPCE students one place in DeepSeek Harness: read Webmail, check My.SPEED timetable, exams and grades, browse Blackboard course materials and grades, and search the CPCE library and past papers — with one CPCE student account. This is a community project, not an official CPCE or PolyU product.
 
-> Package: `@local/cpce-portal` · bundle id: `cpce-portal` · v1.1.0
->
-> 前身是 `@local/cpce-library`（v0.6）和 `@local/cpce-lms`（v0.2）。兩者的工具原樣遷入本包；啟用本包時不要再同時啟用那兩個舊 bundle，否則會出現重複的 `library_*` / `lms_*` 工具名。
->
-> v1.0.1（2026-12-19 復原版）：共用核心已內置到 `vendor/cpce-core`，不再依賴工作區外的 `插件源碼` 同級目錄；原先的 35 個工具及 7 項單元測試均已核對。
->
-> v1.1.0（2026-12-23）：把外部 MCP 橋 `blackboard-mcp@0.1.2` 的 31 個 `bb_*` 工具 vendor 進本包，共用 CPCE Portal 的自動登入 session；加入 CPCE tenant 的 XSRF、to-do 時間窗、考勤與成績詳情修正。憑據 ref 由 `CPCE_LIBRARY_*` 改為 `CPCE_USERNAME` / `CPCE_PASSWORD`（本機 `.credentials.yaml` 已遷移）。舊 `@local/cpce-blackboard-mcp` bridge 已停用；不要再啟用，否則會與本包重複。
+## 你可以得到什麼
 
-## 目前已打通（2026-12-15 實測）
+- **知道要交什麼**：問「這週有什麼要交？」，直接拿到跨課程的 Blackboard 待辦、截止日期與日曆。
+- **看課表與考試**：查下一堂課、考試日期／場地／座位、修讀科目與成績。
+- **找課件與回饋**：瀏覽 Blackboard 課程內容、讀課件 PDF、看公告、成績與老師回饋。
+- **處理學校郵件**：搜尋、閱讀 Webmail、下載附件、寫草稿；寄出前會先請你確認。
+- **查圖書館**：館藏、資料庫、歷年試卷、論文與參考文獻。
+
+一份 CPCE 學生帳號就能使用以上全部服務；登入會自動處理，不用逐個網站登入，也不用自己複製 cookie。預設只讀，不會擅自改動你的 Blackboard 資料。
+
+> CPCE Portal 是社群製作的 DeepSeek Harness 插件，不是 CPCE／PolyU 的官方產品。
+
+## 安裝
+
+```sh
+dsh plugin add github:eric1145149190/dsh-cpce-portal
+```
+
+第一次使用前，把 CPCE 學生帳號加入 DSH 憑據庫；詳見下面的「[帳號](#帳號)」。
+
+> Package: `@local/cpce-portal` · bundle id: `cpce-portal` · v1.1.0 · 更新記錄與相容性 notes 見 [CHANGELOG.md](CHANGELOG.md)
+
+## 功能與工具一覽（技術參考）
 
 | 範疇 | 做法 | 工具 |
 | --- | --- | --- |
@@ -40,7 +54,7 @@ refs:
 - 未存憑據時，工具會請使用者即場輸入一次，只用於該次呼叫，不寫入任何檔案。
 - 密碼只用於換取記憶體中的短效 session / token；插件不把密碼或 Webmail token 寫到磁碟。`library_login` 的代理 session 仍沿用舊有可選的 `~/.dsh/library-session.json`。
 
-## 新增工具怎麼用
+## 工具怎麼用
 
 ### Portal
 
@@ -93,7 +107,7 @@ webmail_send({ to: ["..."], subject: "...", text: "...", confirmed: true })
 
 原本的 `lms_*` 工具不變：`lms_login`、`lms_courses`、`lms_notes`、`lms_grades`、`lms_assignment`、`lms_materials`、`lms_ui`。已在新包中實測 `lms_login` 和 `lms_courses` 可登入並取回課程。
 
-### Blackboard 完整工具集（`bb_*`，v1.1.0）
+### Blackboard 完整工具集（`bb_*`）
 
 外部 MCP 橋所用的 `blackboard-mcp@0.1.2` 已 vendor 到 `vendor/blackboard-mcp/`（MIT；原 LICENSE 保留）。31 個 `bb_*` 工具全部以原生 DSH 工具註冊，與 `lms_*` 共用同一份 CPCE 學生帳號、同一個自動登入及記憶體 session。**不需要 `blackboard-mcp auth login`，也不使用它的瀏覽器 cookie 或舊 session 檔。**
 
@@ -113,7 +127,7 @@ webmail_send({ to: ["..."], subject: "...", text: "...", confirmed: true })
 - CPCE tenant 修正：XSRF 由 `BbRouter` cookie 拆出；`bb_todo` 會把 44 日查詢拆成 14 日一段（CPCE 上限 15 日），自動合併去重；`bb_attendance` 會帶自己的 `userIds`（否則學校端 500）；`bb_get_grade_detail` 遇到 CPCE 的 `-grade-detail-not-loaded` 404 時改用全課成績列表；課程／名冊角色顯示 `courseRole.identifier`；`bb_unread_counts` 只列未讀數量，不再倒出整份 JSON。
 - `bb_list_discussions` 仍要由 `bb_browse_course` 的 discussion item 找 `forumId`（其 `contentDetail` 的 conference id）。沒有 forum item 的課程就不會有論壇。
 
-### 圖書館（向後相容）
+### 圖書館
 
 原 `library_*`、`paper_*` 和 `library_exam_guide` 全部保留，設定 key 和 `library-materials/` 資料夾不變。詳細列表見 [`docs/FEATURES.md`](docs/FEATURES.md)。
 
