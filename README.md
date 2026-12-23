@@ -24,7 +24,7 @@ dsh plugin add github:eric1145149190/dsh-cpce-portal
 
 第一次使用前，把 CPCE 學生帳號加入 DSH 憑據庫；詳見下面的「[帳號](#帳號)」。
 
-> Package: `@local/cpce-portal` · bundle id: `cpce-portal` · v1.1.0 · 更新記錄與相容性 notes 見 [CHANGELOG.md](CHANGELOG.md)
+> Package: `@local/cpce-portal` · bundle id: `cpce-portal` · v1.1.0 · 更新記錄與相容性備註見 [CHANGELOG.md](CHANGELOG.md)
 
 ## 功能與工具一覽（技術參考）
 
@@ -33,8 +33,8 @@ dsh plugin add github:eric1145149190/dsh-cpce-portal
 | **CPCE Portal SSO** | `ssoportal4.cpce-polyu.edu.hk` → ADFS → 學生域，讀回門戶頁面上實際刊登的 Webmail / My.SPEED / Blackboard 連結 | `portal_status`, `portal_apps` |
 | **Webmail** | `webmail.cpce-polyu.edu.hk` 背後的 Microsoft 365 Outlook。以同一個 CPCE 帳號換取短效 Outlook token，走 Outlook REST API v2.0，不是爬 HTML | `webmail_folders`, `webmail_list`, `webmail_search`, `webmail_read`, `webmail_attachment`, `webmail_draft`, `webmail_send` |
 | **My.SPEED** | CPCE SAML → PolyU Shibboleth → `www48.polyu.edu.hk/myspeed_new`，用門戶自己的 JSON API + `X-XSRF-TOKEN`。**全部只讀** | `my_speed` |
-| **Blackboard Learn Ultra** | `lms.cpce-polyu.edu.hk` SAML 登入 + Blackboard REST API。原有 `lms_*` 工具整體遷入；v1.1.0 再加入 31 個原生 `bb_*` 工具（見下） | `lms_login`, `lms_courses`, `lms_notes`, `lms_grades`, `lms_assignment`, `lms_materials`, `lms_ui` + `bb_*` |
-| **圖書館（保留）** | Primo 館藏、LibGuides 數據庫、圖書館代理試卷、Crossref / 出版商 PDF、PDF 閱讀／渲染、CNKI 入口、參考文獻和試卷答案流程 | 原有 `library_*`, `paper_*` 等 18 個工具 |
+| **Blackboard Learn Ultra** | `lms.cpce-polyu.edu.hk` SAML 登入 + Blackboard REST API；`lms_*` 與 31 個原生 `bb_*` 工具（見下） | `lms_login`, `lms_courses`, `lms_notes`, `lms_grades`, `lms_assignment`, `lms_materials`, `lms_ui` + `bb_*` |
+| **圖書館** | Primo 館藏、LibGuides 數據庫、圖書館代理試卷、Crossref / 出版商 PDF、PDF 閱讀／渲染、CNKI 入口、參考文獻和試卷答案流程 | `library_*`, `paper_*` 等 18 個工具 |
 
 其他門戶範疇（Gemini、Poll Everywhere、Wi-Fi、IT Training 等）這階段沒有包進來；`portal_apps({all:true})` 只會把門戶頁面上的其他連結列出來。
 
